@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FileDown, LogOut, Save, LayoutDashboard, ChevronLeft } from 'lucide-react';
+import { FileDown, LogOut, Save, LayoutDashboard, ChevronLeft, Sparkles } from 'lucide-react';
 import ResumeForm from './components/ResumeForm';
 import TemplateSelector from './components/TemplateSelector';
 import ResumePreview from './components/ResumePreview';
@@ -145,39 +145,73 @@ function App() {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <header style={{ backgroundColor: 'var(--white)', padding: '1rem 2rem', boxShadow: 'var(--shadow-sm)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', zIndex: 10 }}>
+      {/* Header */}
+      <header style={{ 
+        backgroundColor: 'var(--color-surface)', 
+        padding: '1rem 2rem', 
+        boxShadow: 'var(--shadow-sm)', 
+        display: 'flex', 
+        justifyContent: 'space-between', 
+        alignItems: 'center',
+        borderBottom: '1px solid var(--color-border)',
+        position: 'sticky',
+        top: 0,
+        zIndex: 50
+      }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
-          <h1 style={{ color: 'var(--primary-blue)', fontSize: '1.5rem', margin: 0 }}>Resume Builder</h1>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <div style={{ 
+              width: '36px', 
+              height: '36px', 
+              background: 'linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%)',
+              borderRadius: 'var(--radius-md)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
+            }}>
+              <Sparkles size={20} style={{ color: 'var(--color-text-inverse)' }} />
+            </div>
+            <h1 style={{ 
+              fontSize: '1.25rem', 
+              fontWeight: 700,
+              background: 'linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text'
+            }}>
+              Resume Builder
+            </h1>
+          </div>
           {session && currentView === 'editor' && (
-            <button className="btn-outline" onClick={() => setCurrentView('dashboard')} style={{ border: 'none', padding: '0.5rem' }}>
+            <button 
+              className="btn btn-secondary" 
+              onClick={() => setCurrentView('dashboard')}
+              style={{ gap: '0.5rem' }}
+            >
               <ChevronLeft size={18} /> Back to Dashboard
             </button>
           )}
         </div>
         
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           {session && currentView === 'editor' && (
-            <button className="btn-outline" onClick={handleSaveResume} disabled={isSaving}>
+            <button className="btn btn-secondary" onClick={handleSaveResume} disabled={isSaving}>
               <Save size={18} />
               {isSaving ? 'Saving...' : 'Save'}
             </button>
           )}
           
-          {session && currentView === 'dashboard' && (
-             <button className="btn-outline" onClick={handleCreateNew} style={{ border: 'none' }}>
-               <LayoutDashboard size={18} style={{ marginRight: '0.25rem' }} /> Dashboard
-             </button>
-          )}
+
 
           {session && (
-            <button className="btn-outline" onClick={handleSignOut} style={{ padding: '0.4rem 0.8rem', fontSize: '0.875rem' }}>
+            <button className="btn btn-ghost" onClick={handleSignOut}>
               <LogOut size={16} style={{ marginRight: '0.25rem' }} />
               Sign Out
             </button>
           )}
 
           {currentView === 'editor' && (
-            <button className="btn-primary" onClick={handleDownloadPdf}>
+            <button className="btn btn-primary" onClick={handleDownloadPdf}>
               <FileDown size={20} />
               Generate Resume
             </button>
@@ -185,15 +219,30 @@ function App() {
         </div>
       </header>
 
-      <main style={{ flex: 1, display: 'flex', backgroundColor: 'var(--background)' }}>
+      {/* Main Content */}
+      <main style={{ flex: 1, display: 'flex', backgroundColor: 'var(--color-background)', padding: '2rem' }}>
         {currentView === 'dashboard' ? (
           <Dashboard onEditResume={handleEditResume} onCreateNew={handleCreateNew} session={session} />
         ) : (
-          <div style={{ display: 'flex', padding: '2rem', gap: '2rem', maxWidth: '1600px', margin: '0 auto', width: '100%', flexDirection: 'row', flexWrap: 'wrap' }}>
+          <div style={{ 
+            display: 'flex', 
+            gap: '2rem', 
+            maxWidth: '1600px', 
+            margin: '0 auto', 
+            width: '100%', 
+            flexDirection: 'row',
+            flexWrap: 'wrap'
+          }}>
             {/* Left Pane - Controls and Form */}
-            <div style={{ flex: '1 1 500px', minWidth: '300px', display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+            <div style={{ 
+              flex: '1 1 500px', 
+              minWidth: '300px', 
+              display: 'flex', 
+              flexDirection: 'column', 
+              gap: '1.5rem' 
+            }}>
               {session && (
-                <div className="form-group" style={{ backgroundColor: 'var(--white)', padding: '1rem', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-sm)', marginBottom: '-1rem' }}>
+                <div className="card" style={{ padding: '1.5rem' }}>
                   <label className="label">Resume Title (Visible only in Dashboard)</label>
                   <input 
                     type="text" 
@@ -205,8 +254,8 @@ function App() {
                 </div>
               )}
 
-              <div>
-                <h2 style={{ marginBottom: '1rem', textAlign: 'center' }}>Choose Template</h2>
+              <div className="card" style={{ padding: '1.5rem' }}>
+                <h3 style={{ marginBottom: '1rem', fontSize: '1rem', fontWeight: 600 }}>Choose Template</h3>
                 <TemplateSelector templateType={templateType} setTemplateType={setTemplateType} />
               </div>
               
@@ -214,12 +263,39 @@ function App() {
             </div>
 
             {/* Right Pane - Live Preview */}
-            <div style={{ flex: '1 1 700px', minWidth: '400px', display: 'flex', flexDirection: 'column' }}>
-              <div style={{ position: 'sticky', top: '2rem' }}>
-                <h2 style={{ marginBottom: '1rem', textAlign: 'center' }}>Live Preview</h2>
-                <div style={{ padding: '1rem', backgroundColor: '#e5e7eb', borderRadius: 'var(--radius-lg)', overflowX: 'auto', display: 'flex', justifyContent: 'center' }}>
-                  <div style={{ transformOrigin: 'top center', transform: 'scale(0.8)' }}>
-                    <ResumePreview data={resumeData} templateType={templateType} />
+            <div style={{ 
+              flex: '1 1 700px', 
+              minWidth: '400px', 
+              display: 'flex', 
+              flexDirection: 'column'
+            }}>
+              <div style={{ 
+                position: 'sticky', 
+                top: '6rem' 
+              }}>
+                <div className="card" style={{ padding: '1.5rem' }}>
+                  <div style={{ 
+                    display: 'flex', 
+                    alignItems: 'center', 
+                    justifyContent: 'space-between', 
+                    marginBottom: '1rem'
+                  }}>
+                    <h3 style={{ fontSize: '1rem', fontWeight: 600 }}>Live Preview</h3>
+                  </div>
+                  <div style={{ 
+                    padding: '1.5rem', 
+                    backgroundColor: 'var(--color-background)', 
+                    borderRadius: 'var(--radius-lg)', 
+                    overflowX: 'auto', 
+                    display: 'flex', 
+                    justifyContent: 'center'
+                  }}>
+                    <div style={{ 
+                      transformOrigin: 'top center', 
+                      transform: 'scale(0.8)'
+                    }}>
+                      <ResumePreview data={resumeData} templateType={templateType} />
+                    </div>
                   </div>
                 </div>
               </div>
